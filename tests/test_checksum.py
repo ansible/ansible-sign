@@ -217,3 +217,17 @@ def test_missing_manifest():
         checksum.verify({})
 
     assert "missing-manifest/MANIFEST.in" in str(ex)
+
+
+def test_gnu_generate_skips_broken_symlink(unsigned_project_with_broken_symlink):
+    """
+    A broken symlink in the project is left out of the generated manifest.
+    This relies on distlib >= 0.4.2; older versions raise FileNotFoundError.
+    """
+    checksum = ChecksumFile(
+        str(unsigned_project_with_broken_symlink),
+        differ=DistlibManifestChecksumFileExistenceDiffer,
+    )
+    manifest = checksum.generate_gnu_style()
+    assert "broken-symlink.txt" not in manifest
+    assert "hello1" in manifest

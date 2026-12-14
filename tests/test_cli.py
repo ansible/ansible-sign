@@ -295,7 +295,7 @@ def test_gpg_sign_with_broken_symlink(
 ):
     """
     Test that signing succeeds even with a broken symlink in the project
-    directory. distlib >= 0.4.3 handles broken symlinks gracefully by
+    directory. distlib >= 0.4.2 handles broken symlinks gracefully by
     excluding them from the manifest, so signing no longer fails.
     """
     project_root = str(unsigned_project_with_broken_symlink)
